@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "subtitle-remover-ai"
+version = "0.1.0"
+description = "Remove hardcoded (burned-in) subtitles from video using generative video models (Seedance 2.0, Wan VACE)"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24",
+    "opencv-python-headless>=4.8",
+]
+
+[project.optional-dependencies]
+fal = ["fal-client>=0.4"]
+dev = ["pytest>=7"]
+
+[project.scripts]
+subtitle-remover = "subtitle_remover.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["subtitle_remover*"]
